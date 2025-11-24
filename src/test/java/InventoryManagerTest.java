@@ -7,7 +7,7 @@ class InventoryManagerTest {
     
     // Caso 1: Agregar ítem nuevo
     @Test
-    void testAddNewItem() {
+    void AgregarItemNuevo() {
         InventoryManager manager = new InventoryManager();
         manager.addItem("Laptop", 5);
         assertEquals(5, manager.getStock("Laptop"));
@@ -16,7 +16,7 @@ class InventoryManagerTest {
 
     // Caso 2: Agregar cantidad negativa
     @Test
-    void testAddItemWithNegativeQuantityThrowsException() {
+    void AgregarCantidadNegativa() {
         InventoryManager manager = new InventoryManager();
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
@@ -27,7 +27,7 @@ class InventoryManagerTest {
 
     // Caso 3: Agregar ítem con nombre vacío
     @Test
-    void testAddItemWithEmptyNameThrowsException() {
+    void AgregarItemConNombreVacio() {
         InventoryManager manager = new InventoryManager();
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
@@ -38,7 +38,7 @@ class InventoryManagerTest {
 
     // Caso 4: Nombre demasiado corto
     @Test
-    void testAddItemWithShortNameThrowsException() {
+    void AgregarItemConNombreDemasiadoCorto() {
         InventoryManager manager = new InventoryManager();
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
@@ -49,7 +49,7 @@ class InventoryManagerTest {
 
     // Caso 5: Nombre demasiado largo
     @Test
-    void testAddItemWithLongNameThrowsException() {
+    void AgregarItemConNombreDemasiadoLargo() {
         InventoryManager manager = new InventoryManager();
         String longName = "A".repeat(51);
         IllegalArgumentException exception = assertThrows(
@@ -61,7 +61,7 @@ class InventoryManagerTest {
 
     // Caso 6: Cantidad mayor al máximo permitido
     @Test
-    void testAddItemWithTooLargeQuantityThrowsException() {
+    void AgregarCantidadMayorAlPermitido() {
         InventoryManager manager = new InventoryManager();
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
